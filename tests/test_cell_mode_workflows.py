@@ -67,7 +67,9 @@ class TestCellModeWorkflows(unittest.TestCase):
                 self.assertIsNone(process.initialize())
                 if cls is StaticBFGS:
                     np.testing.assert_allclose(process.ctx.parameters, [3, 3, 3, 90, 90, 90])
-                    self.assertEqual(len(process.generate_targets().get_list()), 7)
+                    # central differences: the base point plus a (minus, plus)
+                    # probe pair per parameter -> 1 + 2 * 6 targets
+                    self.assertEqual(len(process.generate_targets().get_list()), 13)
                 else:
                     self.assertEqual(process.define_problem().n_var, 6)
 

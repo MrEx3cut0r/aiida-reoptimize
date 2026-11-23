@@ -152,19 +152,34 @@ class _GDBase(_OptimizerBase):
         return not self.ctx.converged and self.ctx.iteration <= self.ctx.itmax
 
     def generate_targets(self):
-        """Generate targets for numerical gradient evaluation."""
+        """Generate targets for numerical gradient evaluation (central differences).
+
+        The first target is the current point, followed by a (minus, plus)
+        probe pair per parameter, so that the gradient can use a symmetric
+        stencil: targets = [x, x-delta_1, x+delta_1, x-delta_2, x+delta_2, ...].
+        """
         params = self.ctx.parameters.tolist()
         targets = [params]
         for i in range(len(params)):
+            params_minus = params.copy()
+            params_minus[i] -= self.ctx.delta
+            targets.append(params_minus)
             params_plus = params.copy()
             params_plus[i] += self.ctx.delta
             targets.append(params_plus)
         return List(targets)
 
     def evaluate_gradient_numerically(self, results):
-        """Evaluate the gradient numerically using finite differences."""
-        func_value = results[0]
-        gradient = [(results[i + 1] - func_value) / self.ctx.delta for i in range(len(self.ctx.parameters))]
+        """Evaluate the gradient numerically using central differences.
+
+        A forward difference, (f(x+d)-f(x))/d, carries a systematic
+        +d/2 * curvature bias at the minimum, so norm(grad) plateaus above
+        any tight tolerance for stiff lattices and formal convergence
+        becomes unreachable. The symmetric stencil removes that O(d) bias.
+        """
+        gradient = [
+            (results[2 * (i + 1)] - results[2 * i + 1]) / (2 * self.ctx.delta) for i in range(len(self.ctx.parameters))
+        ]
         gradient = np.array(gradient)
 
         if np.linalg.norm(gradient) < self.ctx.tolerance:
