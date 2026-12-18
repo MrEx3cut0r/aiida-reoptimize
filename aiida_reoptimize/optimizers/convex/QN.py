@@ -109,6 +109,11 @@ class BFGSOptimizer(_GDBase):
                 self.ctx.inv_hessian = V @ self.ctx.inv_hessian @ V.T + rho * np.outer(s, s)
             direction = -np.dot(self.ctx.inv_hessian, gradient)
 
+        # Clamp the search direction before the line search: an unclamped
+        # direction (e.g. from a corrupted gradient after penalty evaluations)
+        # makes the line search explode instead of converging (deployment
+        # patch 20261209, kept after the branch reinstall).
+        direction = self.clamp_step(direction)
         step_size = self._line_search(direction)
         if hasattr(step_size, "status") and step_size.status != 0:
             return step_size
