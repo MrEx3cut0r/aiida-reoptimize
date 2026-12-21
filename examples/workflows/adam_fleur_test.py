@@ -49,5 +49,5 @@ optimizer_parameters = {
     ),
 }
 
-results = submit(fleur.AdamSCFOptimizer, **optimizer_parameters)
-print(f"Submitted fleur.AdamSCFOptimizer: {results.pk}")
+results = submit(fleur.AdamOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.AdamOptimizer: {results.pk}")

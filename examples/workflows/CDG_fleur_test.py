@@ -49,5 +49,5 @@ optimizer_parameters = {
     ),
 }
 
-results = submit(fleur.CDGSCFOptimizer, **optimizer_parameters)
-print(f"Submitted fleur.CDGSCFOptimizer: {results.pk}")
+results = submit(fleur.CDGOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.CDGOptimizer: {results.pk}")

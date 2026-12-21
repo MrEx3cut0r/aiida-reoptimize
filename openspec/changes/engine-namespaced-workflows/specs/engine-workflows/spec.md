@@ -28,7 +28,7 @@ The workflows package SHALL expose only engine namespaces, not flat per-class re
 Public classes inside an engine namespace SHALL NOT embed the engine name; the engine context SHALL be carried by the namespace alone.
 
 #### Scenario: Fleur class names carry no engine word
-- **WHEN** a user reads the public names of the `fleur` namespace (e.g. `fleur.AdamSCFOptimizer`, `fleur.SCFLatticeProblem`)
+- **WHEN** a user reads the public names of the `fleur` namespace (e.g. `fleur.AdamOptimizer`, `fleur.LatticeProblem`)
 - **THEN** no exposed name contains the word "Fleur"
 
 #### Scenario: Crystal class names carry no engine word
@@ -40,7 +40,7 @@ Each engine namespace SHALL provide the engine's lattice-problem evaluators and 
 
 #### Scenario: Fleur namespace content
 - **WHEN** a user inspects the `fleur` namespace
-- **THEN** it provides `SCFLatticeProblem` and `RelaxLatticeProblem` evaluators and SCF and Relax optimizer families for Adam, CDG, RMSprop, BFGS, PyMOO, G3PCX, and NRBO
+- **THEN** it provides `LatticeProblem` and `RelaxLatticeProblem` evaluators and two optimizer families for Adam, CDG, RMSprop, BFGS, PyMOO, G3PCX, and NRBO: the default (SCF) family without a suffix (`AdamOptimizer`) and the relax family with the `Relax` suffix (`AdamRelaxOptimizer`)
 
 #### Scenario: Crystal namespace content
 - **WHEN** a user inspects the `crystal` namespace
@@ -51,7 +51,7 @@ The project SHALL register the static optimizer workchains as AiiDA workflow ent
 
 #### Scenario: Submitting by namespaced entry point
 - **WHEN** a user submits a workchain to the AiiDA daemon by entry point name
-- **THEN** names of the form `reoptimize.fleur.AdamSCFOptimizer` and `reoptimize.crystal.AdamOptimizer` resolve to the corresponding workchain classes
+- **THEN** names of the form `reoptimize.fleur.AdamOptimizer` and `reoptimize.crystal.AdamOptimizer` resolve to the corresponding workchain classes
 
 #### Scenario: Legacy entry point names are gone
 - **WHEN** a user looks up an entry point of the form `reoptimize.AdamFleurSCFOptimizer`

@@ -47,5 +47,5 @@ optimizer_parameters = {
     ),
 }
 
-result = submit(fleur.G3PCXSCFOptimizer, **optimizer_parameters)
-print(f"Submitted fleur.G3PCXSCFOptimizer: {result.pk}")
+result = submit(fleur.G3PCXOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.G3PCXOptimizer: {result.pk}")

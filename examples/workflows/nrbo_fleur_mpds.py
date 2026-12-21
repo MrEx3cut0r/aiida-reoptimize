@@ -49,5 +49,5 @@ optimizer_parameters = {
     ),
 }
 
-result = submit(fleur.NRBOSCFOptimizer, **optimizer_parameters)
-print(f"Submitted fleur.NRBOSCFOptimizer: {result.pk}")
+result = submit(fleur.NRBOOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.NRBOOptimizer: {result.pk}")

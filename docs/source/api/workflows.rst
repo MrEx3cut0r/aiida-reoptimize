@@ -7,7 +7,7 @@ Evaluation
 .. autoclass:: aiida_reoptimize.workflows.crystal.evaluators.LatticeProblem
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.evaluators.SCFLatticeProblem
+.. autoclass:: aiida_reoptimize.workflows.fleur.evaluators.LatticeProblem
    :members:
 
 .. autoclass:: aiida_reoptimize.workflows.fleur.evaluators.RelaxLatticeProblem
@@ -54,28 +54,28 @@ CRYSTAL Optimizers
 FLEUR SCF Optimizers
 ---------------------
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.BaseSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.BaseOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.AdamSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.AdamOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.CDGSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.CDGOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.RMSpropSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.RMSpropOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.BFGSSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.BFGSOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.PyMOOSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.PyMOOOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.G3PCXSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.G3PCXOptimizer
    :members:
 
-.. autoclass:: aiida_reoptimize.workflows.fleur.scf.NRBOSCFOptimizer
+.. autoclass:: aiida_reoptimize.workflows.fleur.optimizers.NRBOOptimizer
    :members:
 
 FLEUR Relax Optimizers

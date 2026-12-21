@@ -6,7 +6,7 @@ from aiida_fleur.workflows.scf import FleurScfWorkChain
 from ...base.Evaluation import StaticEvalLatticeProblem
 
 
-class SCFLatticeProblem(StaticEvalLatticeProblem):
+class LatticeProblem(StaticEvalLatticeProblem):
     """Evaluate lattice perturbations with the FLEUR SCF workchain.
 
     The workflow accepts the generic static evaluator inputs and forwards the

@@ -1,6 +1,15 @@
 """FLEUR-backed evaluator and optimizer workchains."""
 
-from .evaluators import RelaxLatticeProblem, SCFLatticeProblem
+from .evaluators import LatticeProblem, RelaxLatticeProblem
+from .optimizers import (
+    AdamOptimizer,
+    BFGSOptimizer,
+    CDGOptimizer,
+    G3PCXOptimizer,
+    NRBOOptimizer,
+    PyMOOOptimizer,
+    RMSpropOptimizer,
+)
 from .relax import (
     AdamRelaxOptimizer,
     BFGSRelaxOptimizer,
@@ -10,31 +19,22 @@ from .relax import (
     PyMOORelaxOptimizer,
     RMSpropRelaxOptimizer,
 )
-from .scf import (
-    AdamSCFOptimizer,
-    BFGSSCFOptimizer,
-    CDGSCFOptimizer,
-    G3PCXSCFOptimizer,
-    NRBOSCFOptimizer,
-    PyMOOSCFOptimizer,
-    RMSpropSCFOptimizer,
-)
 
 __all__ = [
+    "AdamOptimizer",
     "AdamRelaxOptimizer",
-    "AdamSCFOptimizer",
+    "BFGSOptimizer",
     "BFGSRelaxOptimizer",
-    "BFGSSCFOptimizer",
+    "CDGOptimizer",
     "CDGRelaxOptimizer",
-    "CDGSCFOptimizer",
+    "G3PCXOptimizer",
     "G3PCXRelaxOptimizer",
-    "G3PCXSCFOptimizer",
+    "LatticeProblem",
+    "NRBOOptimizer",
     "NRBORelaxOptimizer",
-    "NRBOSCFOptimizer",
+    "PyMOOOptimizer",
     "PyMOORelaxOptimizer",
-    "PyMOOSCFOptimizer",
     "RelaxLatticeProblem",
+    "RMSpropOptimizer",
     "RMSpropRelaxOptimizer",
-    "RMSpropSCFOptimizer",
-    "SCFLatticeProblem",
 ]

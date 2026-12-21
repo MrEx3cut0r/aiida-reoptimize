@@ -34,11 +34,11 @@ The package ships importable static AiiDA workchains under [aiida_reoptimize/wor
 
 - Evaluation workchains:
   - `aiida_reoptimize.workflows.crystal.LatticeProblem`: evaluate lattice distortions with `BaseCrystalWorkChain`
-  - `aiida_reoptimize.workflows.fleur.SCFLatticeProblem`: evaluate lattice distortions with `FleurScfWorkChain`
+  - `aiida_reoptimize.workflows.fleur.LatticeProblem`: evaluate lattice distortions with `FleurScfWorkChain`
   - `aiida_reoptimize.workflows.fleur.RelaxLatticeProblem`: evaluate lattice distortions with `FleurRelaxWorkChain`
 - Optimization workchains:
   - CRYSTAL: `AdamOptimizer`, `CDGOptimizer`, `RMSpropOptimizer`, `BFGSOptimizer`, `PyMOOOptimizer`, `G3PCXOptimizer`, `NRBOOptimizer`
-  - FLEUR SCF: `AdamSCFOptimizer`, `CDGSCFOptimizer`, `RMSpropSCFOptimizer`, `BFGSSCFOptimizer`, `PyMOOSCFOptimizer`, `G3PCXSCFOptimizer`, `NRBOSCFOptimizer`
+  - FLEUR SCF: `AdamOptimizer`, `CDGOptimizer`, `RMSpropOptimizer`, `BFGSOptimizer`, `PyMOOOptimizer`, `G3PCXOptimizer`, `NRBOOptimizer`
   - FLEUR relax: `AdamRelaxOptimizer`, `CDGRelaxOptimizer`, `RMSpropRelaxOptimizer`, `BFGSRelaxOptimizer`, `PyMOORelaxOptimizer`, `G3PCXRelaxOptimizer`, `NRBORelaxOptimizer`
 
 Static lattice evaluators share the same core inputs:

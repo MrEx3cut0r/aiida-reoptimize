@@ -31,6 +31,12 @@
 
 - [x] 5.1 Repo-wide stale-name sweep and lint: `grep -rn "AdamFleur\|FleurRelax\|FleurSCF\|CrystalOptimizer\|CrystalLattice\|BaseCrystalOptimizer\|workflows.Optimization\|workflows.Evaluation"` over tracked files returns nothing (excluding `build/` and `openspec/`), and `ruff check` passes on the changed files.
 
+## 6. Drop the SCF suffix from fleur names
+
+- [x] 6.1 Rename `fleur/scf.py` -> `fleur/optimizers.py`; rename `BaseSCFOptimizer` -> `BaseOptimizer`, the seven `*SCFOptimizer` classes -> `*Optimizer` with aliased imports for the three collisions (design D3), and `SCFLatticeProblem` -> `LatticeProblem` in `fleur/evaluators.py`. Verify: `python -c "from aiida_reoptimize.workflows import fleur; fleur.AdamOptimizer; fleur.LatticeProblem"` succeeds and no public fleur name contains "SCF".
+- [x] 6.2 Update `fleur/__init__.py` exports and the 8 fleur `aiida.workflows` entries in `pyproject.toml` (`reoptimize.fleur.AdamOptimizer`, ..., `reoptimize.fleur.LatticeProblem`), then regenerate the installed metadata. Verify: all 24 entry points load.
+- [x] 6.3 Update consumers to the new fleur names: `docs/source/api/workflows.rst`, `docs/source/getting-started.rst`, `docs/source/static-workflows.rst`, `README.md`, and the 7 SCF example scripts under `examples/workflows/`. Verify: no `SCFOptimizer`, `SCFLattice`, or `fleur.scf` string remains in code, docs, or examples (external `FleurScfWorkChain` and the `output_scf_wc_para` port name excluded), and the docs build succeeds.
+
 ## Workflow follow-up
 
 - Archive the change once review is satisfied, then verify the archived specs.
