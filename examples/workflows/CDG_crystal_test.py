@@ -3,9 +3,7 @@ from aiida.engine import submit
 from aiida.orm import Dict, Int, List, StructureData
 from ase.spacegroup import crystal
 
-from aiida_reoptimize.workflows.Optimization.Crystal import (
-    CDGCrystalOptimizer,
-)
+from aiida_reoptimize.workflows.crystal import CDGOptimizer
 
 load_profile()
 
@@ -69,5 +67,5 @@ optimizer_parameters = {
     ),
 }
 
-results = submit(CDGCrystalOptimizer, **optimizer_parameters)
-print(f"Submitted CDGCrystalOptimizer: {results.pk}")
+results = submit(CDGOptimizer, **optimizer_parameters)
+print(f"Submitted CDGOptimizer: {results.pk}")

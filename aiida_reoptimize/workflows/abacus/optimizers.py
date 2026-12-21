@@ -1,7 +1,6 @@
 """Static optimization workchains for ABACUS lattice problems."""
 
-from ..Evaluation.abacus_evaluation import AbacusRelaxLatticeProblem, AbacusSCFLatticeProblem
-from ._common import (
+from .._common import (
     AdamOptimizer,
     BFGSOptimizer,
     ConjugateGradientOptimizer,
@@ -10,6 +9,7 @@ from ._common import (
     RMSpropOptimizer,
     StaticOptimizerBinding,
 )
+from .evaluators import AbacusRelaxLatticeProblem, AbacusSCFLatticeProblem
 
 
 class BaseAbacusSCFOptimizer(StaticOptimizerBinding):

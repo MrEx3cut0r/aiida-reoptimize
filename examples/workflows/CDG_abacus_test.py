@@ -5,7 +5,7 @@ from aiida.engine import submit
 from aiida.orm import Dict, Int, List, StructureData
 from ase.spacegroup import crystal
 
-from aiida_reoptimize.workflows.Optimization.Abacus import (
+from aiida_reoptimize.workflows.abacus.optimizers import (
     CDGAbacusSCFOptimizer,
 )
 

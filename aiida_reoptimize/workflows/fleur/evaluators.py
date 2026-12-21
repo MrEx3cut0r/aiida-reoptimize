@@ -7,7 +7,7 @@ from aiida_fleur.workflows.scf import FleurScfWorkChain
 from ...base.Evaluation import StaticEvalLatticeProblem
 
 
-class FleurSCFLatticeProblem(StaticEvalLatticeProblem):
+class LatticeProblem(StaticEvalLatticeProblem):
     """Evaluate lattice perturbations with the FLEUR SCF workchain.
 
     The workflow accepts the generic static evaluator inputs and forwards the
@@ -17,7 +17,7 @@ class FleurSCFLatticeProblem(StaticEvalLatticeProblem):
     calculator_workchain = FleurScfWorkChain
 
 
-class FleurRelaxLatticeProblem(StaticEvalLatticeProblem):
+class RelaxLatticeProblem(StaticEvalLatticeProblem):
     """Evaluate lattice perturbations with the FLEUR relax workchain.
 
     The workflow accepts the generic static evaluator inputs and forwards the

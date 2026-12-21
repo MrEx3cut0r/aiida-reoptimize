@@ -18,21 +18,21 @@ Five static evaluators are shipped with the package:
    * - Class
      - Calculator
      - Entry point
-   * - ``CrystalLatticeProblem``
+   * - ``crystal.LatticeProblem``
      - ``BaseCrystalWorkChain``
-     - ``reoptimize.CrystalLatticeProblem``
-   * - ``FleurSCFLatticeProblem``
+     - ``reoptimize.crystal.LatticeProblem``
+   * - ``fleur.LatticeProblem``
      - ``FleurScfWorkChain``
-     - ``reoptimize.FleurSCFLatticeProblem``
-   * - ``FleurRelaxLatticeProblem``
+     - ``reoptimize.fleur.LatticeProblem``
+   * - ``fleur.RelaxLatticeProblem``
      - ``FleurRelaxWorkChain``
-     - ``reoptimize.FleurRelaxLatticeProblem``
-   * - ``AbacusSCFLatticeProblem``
+     - ``reoptimize.fleur.RelaxLatticeProblem``
+   * - ``abacus.AbacusSCFLatticeProblem``
      - ``AbacusBaseWorkChain``
-     - ``reoptimize.AbacusSCFLatticeProblem``
-   * - ``AbacusRelaxLatticeProblem``
+     - ``reoptimize.abacus.AbacusSCFLatticeProblem``
+   * - ``abacus.AbacusRelaxLatticeProblem``
      - ``AbacusRelaxWorkChain``
-     - ``reoptimize.AbacusRelaxLatticeProblem``
+     - ``reoptimize.abacus.AbacusRelaxLatticeProblem``
 
 All five inherit from :class:`~aiida_reoptimize.base.Evaluation.StaticEvalLatticeProblem`
 and share the same inputs:
@@ -93,27 +93,27 @@ Optimization WorkChains
 Thirty-five static optimizer workchains are available, combining 7 algorithms with
 5 evaluator types:
 
-+------------------+---------------------------+---------------------------+
-| Algorithm        | CRYSTAL                   | FLEUR SCF                 |
-+==================+===========================+===========================+
-| Adam             | ``AdamCrystalOptimizer``  | ``AdamFleurSCFOptimizer`` |
-+------------------+---------------------------+---------------------------+
-| CDG              | ``CDGCrystalOptimizer``   | ``CDGFleurSCFOptimizer``  |
-+------------------+---------------------------+---------------------------+
-| RMSprop          | ``RMSpropCrystalOptimizer``| ``RMSpropFleurSCFOptimizer``
-+------------------+---------------------------+---------------------------+
-| BFGS             | ``BFGSCrystalOptimizer``  | ``BFGSFleurSCFOptimizer`` |
-+------------------+---------------------------+---------------------------+
-| PyMOO            | ``PyMOOCrystalOptimizer`` | ``PyMOOFleurSCFOptimizer``|
-+------------------+---------------------------+---------------------------+
-| G3PCX            | ``G3PCXCrystalOptimizer`` | ``G3PCXFleurSCFOptimizer``|
-+------------------+---------------------------+---------------------------+
-| NRBO             | ``NRBOCrystalOptimizer``  | ``NRBOFleurSCFOptimizer`` |
-+------------------+---------------------------+---------------------------+
++-----------+------------------------------+----------------------------+
+| Algorithm | CRYSTAL                      | FLEUR SCF                  |
++===========+==============================+============================+
+| Adam      | ``crystal.AdamOptimizer``    | ``fleur.AdamOptimizer``    |
++-----------+------------------------------+----------------------------+
+| CDG       | ``crystal.CDGOptimizer``     | ``fleur.CDGOptimizer``     |
++-----------+------------------------------+----------------------------+
+| RMSprop   | ``crystal.RMSpropOptimizer`` | ``fleur.RMSpropOptimizer`` |
++-----------+------------------------------+----------------------------+
+| BFGS      | ``crystal.BFGSOptimizer``    | ``fleur.BFGSOptimizer``    |
++-----------+------------------------------+----------------------------+
+| PyMOO     | ``crystal.PyMOOOptimizer``   | ``fleur.PyMOOOptimizer``   |
++-----------+------------------------------+----------------------------+
+| G3PCX     | ``crystal.G3PCXOptimizer``   | ``fleur.G3PCXOptimizer``   |
++-----------+------------------------------+----------------------------+
+| NRBO      | ``crystal.NRBOOptimizer``    | ``fleur.NRBOOptimizer``    |
++-----------+------------------------------+----------------------------+
 
 (The same 7 algorithms are also available for FLEUR relax, e.g.
-``AdamFleurRelaxOptimizer``, and for ABACUS SCF and ABACUS relax, e.g.
-``AdamAbacusSCFOptimizer`` and ``AdamAbacusRelaxOptimizer``.)
+``fleur.AdamRelaxOptimizer``, and for ABACUS SCF and ABACUS relax, e.g.
+``abacus.AdamAbacusSCFOptimizer`` and ``abacus.AdamAbacusRelaxOptimizer``.)
 
 Submitting a Static Optimizer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -122,10 +122,10 @@ Submitting a Static Optimizer
 
    from aiida.engine import submit
    from aiida.orm import Dict, Int, StructureData
-   from aiida_reoptimize.workflows import BFGSFleurSCFOptimizer
+   from aiida_reoptimize.workflows import fleur
 
    result = submit(
-       BFGSFleurSCFOptimizer,
+       fleur.BFGSOptimizer,
        parameters=Dict({
            "algorithm_settings": {...},
            "calculator_parameters": {...},
@@ -184,7 +184,7 @@ Create a custom evaluator and bind optimizers to it:
 .. code-block:: python
 
    from aiida_reoptimize.base.Evaluation import StaticEvalLatticeProblem
-   from aiida_reoptimize.workflows.Optimization._common import (
+   from aiida_reoptimize.workflows._common import (
        AdamOptimizer,
        StaticOptimizerBinding,
    )

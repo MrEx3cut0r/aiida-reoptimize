@@ -1,47 +1,47 @@
 """Static optimization workchains for CRYSTAL-based lattice problems."""
 
-from ..Evaluation.crystal_evaluation import CrystalLatticeProblem
-from ._common import (
-    AdamOptimizer,
-    BFGSOptimizer,
+from .._common import AdamOptimizer as _AdamOptimizer
+from .._common import BFGSOptimizer as _BFGSOptimizer
+from .._common import (
     ConjugateGradientOptimizer,
     FixedPyMOOAlgorithmMixin,
     PyMOO_Optimizer,
-    RMSpropOptimizer,
     StaticOptimizerBinding,
 )
+from .._common import RMSpropOptimizer as _RMSpropOptimizer
+from .evaluators import LatticeProblem
 
 
-class BaseCrystalOptimizer(StaticOptimizerBinding):
+class BaseOptimizer(StaticOptimizerBinding):
     """Bind the generic optimizers to the CRYSTAL lattice evaluator."""
 
-    evaluator_workchain = CrystalLatticeProblem
+    evaluator_workchain = LatticeProblem
     extractor_path = ("output_parameters", "energy")
 
 
-class AdamCrystalOptimizer(BaseCrystalOptimizer, AdamOptimizer):
+class AdamOptimizer(BaseOptimizer, _AdamOptimizer):
     """Adam optimizer registered for CRYSTAL lattice optimization."""
 
 
-class CDGCrystalOptimizer(BaseCrystalOptimizer, ConjugateGradientOptimizer):
+class CDGOptimizer(BaseOptimizer, ConjugateGradientOptimizer):
     """Conjugate-gradient optimizer registered for CRYSTAL lattice optimization."""
 
 
-class RMSpropCrystalOptimizer(BaseCrystalOptimizer, RMSpropOptimizer):
+class RMSpropOptimizer(BaseOptimizer, _RMSpropOptimizer):
     """RMSprop optimizer registered for CRYSTAL lattice optimization."""
 
 
-class BFGSCrystalOptimizer(BaseCrystalOptimizer, BFGSOptimizer):
+class BFGSOptimizer(BaseOptimizer, _BFGSOptimizer):
     """BFGS optimizer registered for CRYSTAL lattice optimization."""
 
 
-class PyMOOCrystalOptimizer(BaseCrystalOptimizer, PyMOO_Optimizer):
+class PyMOOOptimizer(BaseOptimizer, PyMOO_Optimizer):
     """PyMOO-backed optimizer registered for CRYSTAL lattice optimization."""
 
 
-class G3PCXCrystalOptimizer(
+class G3PCXOptimizer(
     FixedPyMOOAlgorithmMixin,
-    BaseCrystalOptimizer,
+    BaseOptimizer,
     PyMOO_Optimizer,
 ):
     """Fixed G3PCX PyMOO optimizer for CRYSTAL lattice optimization."""
@@ -49,9 +49,9 @@ class G3PCXCrystalOptimizer(
     fixed_algorithm_name = "G3PCX"
 
 
-class NRBOCrystalOptimizer(
+class NRBOOptimizer(
     FixedPyMOOAlgorithmMixin,
-    BaseCrystalOptimizer,
+    BaseOptimizer,
     PyMOO_Optimizer,
 ):
     """Fixed NRBO PyMOO optimizer for CRYSTAL lattice optimization."""

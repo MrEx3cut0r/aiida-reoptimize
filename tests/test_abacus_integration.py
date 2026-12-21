@@ -23,12 +23,12 @@ from aiida_reoptimize.structure.dynamic_structure import (
     StructureCalculator,
     StructureGenerationError,
 )
-from aiida_reoptimize.workflows.Evaluation.abacus_evaluation import (
+from aiida_reoptimize.workflows.abacus.evaluators import (
     AbacusRelaxLatticeProblem,
     AbacusSCFLatticeProblem,
 )
-from aiida_reoptimize.workflows.Optimization._common import output_path_extractor
-from aiida_reoptimize.workflows.Optimization.Abacus import (
+from aiida_reoptimize.workflows._common import output_path_extractor
+from aiida_reoptimize.workflows.abacus.optimizers import (
     AdamAbacusRelaxOptimizer,
     AdamAbacusSCFOptimizer,
     BaseAbacusRelaxOptimizer,

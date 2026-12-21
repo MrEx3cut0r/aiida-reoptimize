@@ -5,14 +5,14 @@ from typing import Any
 
 from aiida.orm import Str
 
-from ...base.Extractors import BasicExtractor
-from ...optimizers.convex.GD import (
+from ..base.Extractors import BasicExtractor
+from ..optimizers.convex.GD import (
     AdamOptimizer,
     ConjugateGradientOptimizer,
     RMSpropOptimizer,
 )
-from ...optimizers.convex.QN import BFGSOptimizer
-from ...optimizers.PyMOO.PyMOO import PyMOO_Optimizer
+from ..optimizers.convex.QN import BFGSOptimizer
+from ..optimizers.PyMOO.PyMOO import PyMOO_Optimizer
 
 
 def output_path_extractor(path: tuple[str, ...]) -> Callable[[Any], Any]:
