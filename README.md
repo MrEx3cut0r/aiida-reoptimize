@@ -33,13 +33,13 @@ Currently available static workflows require to specify the crystal structure as
 The package ships importable static AiiDA workchains under [aiida_reoptimize/workflows](aiida_reoptimize/workflows). They are suitable for `submit` and for daemon execution.
 
 - Evaluation workchains:
-  - `aiida_reoptimize.CrystalLatticeProblem`: evaluate lattice distortions with `BaseCrystalWorkChain`
-  - `aiida_reoptimize.FleurSCFLatticeProblem`: evaluate lattice distortions with `FleurScfWorkChain`
-  - `aiida_reoptimize.FleurRelaxLatticeProblem`: evaluate lattice distortions with `FleurRelaxWorkChain`
+  - `aiida_reoptimize.workflows.crystal.LatticeProblem`: evaluate lattice distortions with `BaseCrystalWorkChain`
+  - `aiida_reoptimize.workflows.fleur.SCFLatticeProblem`: evaluate lattice distortions with `FleurScfWorkChain`
+  - `aiida_reoptimize.workflows.fleur.RelaxLatticeProblem`: evaluate lattice distortions with `FleurRelaxWorkChain`
 - Optimization workchains:
-  - CRYSTAL: `AdamCrystalOptimizer`, `CDGCrystalOptimizer`, `RMSpropCrystalOptimizer`, `BFGSCrystalOptimizer`, `PyMOOCrystalOptimizer`, `G3PCXCrystalOptimizer`, `NRBOCrystalOptimizer`
-  - FLEUR SCF: `AdamFleurSCFOptimizer`, `CDGFleurSCFOptimizer`, `RMSpropFleurSCFOptimizer`, `BFGSFleurSCFOptimizer`, `PyMOOFleurSCFOptimizer`, `G3PCXFleurSCFOptimizer`, `NRBOFleurSCFOptimizer`
-  - FLEUR relax: `AdamFleurRelaxOptimizer`, `CDGFleurRelaxOptimizer`, `RMSpropFleurRelaxOptimizer`, `BFGSFleurRelaxOptimizer`, `PyMOOFleurRelaxOptimizer`, `G3PCXFleurRelaxOptimizer`, `NRBOFleurRelaxOptimizer`
+  - CRYSTAL: `AdamOptimizer`, `CDGOptimizer`, `RMSpropOptimizer`, `BFGSOptimizer`, `PyMOOOptimizer`, `G3PCXOptimizer`, `NRBOOptimizer`
+  - FLEUR SCF: `AdamSCFOptimizer`, `CDGSCFOptimizer`, `RMSpropSCFOptimizer`, `BFGSSCFOptimizer`, `PyMOOSCFOptimizer`, `G3PCXSCFOptimizer`, `NRBOSCFOptimizer`
+  - FLEUR relax: `AdamRelaxOptimizer`, `CDGRelaxOptimizer`, `RMSpropRelaxOptimizer`, `BFGSRelaxOptimizer`, `PyMOORelaxOptimizer`, `G3PCXRelaxOptimizer`, `NRBORelaxOptimizer`
 
 Static lattice evaluators share the same core inputs:
 
@@ -54,7 +54,7 @@ Minimal pattern for adding your own static evaluator and optimizer while keeping
 
 ```python
 from aiida_reoptimize.base.Evaluation import StaticEvalLatticeProblem
-from aiida_reoptimize.workflows.Optimization._common import (
+from aiida_reoptimize.workflows._common import (
   AdamOptimizer,
   StaticOptimizerBinding,
 )

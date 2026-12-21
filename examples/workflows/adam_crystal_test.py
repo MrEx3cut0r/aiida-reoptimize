@@ -3,9 +3,7 @@ from aiida.engine import submit
 from aiida.orm import Dict, Int, List, StructureData
 from ase.spacegroup import crystal
 
-from aiida_reoptimize.workflows.Optimization.Crystal import (
-    AdamCrystalOptimizer,
-)
+from aiida_reoptimize.workflows.crystal import AdamOptimizer
 
 load_profile()
 
@@ -69,5 +67,5 @@ optimizer_parameters = {
     ),
 }
 
-results = submit(AdamCrystalOptimizer, **optimizer_parameters)
-print(f"Submitted AdamCrystalOptimizer: {results.pk}")
+results = submit(AdamOptimizer, **optimizer_parameters)
+print(f"Submitted AdamOptimizer: {results.pk}")

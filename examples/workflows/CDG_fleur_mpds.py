@@ -5,9 +5,7 @@ from aiida.engine import submit
 from aiida.orm import Dict, Int, List, StructureData
 
 from aiida_reoptimize.structure.MPDS_structure import get_geometry_MPDS
-from aiida_reoptimize.workflows.Optimization.FleurSCF import (
-    CDGFleurSCFOptimizer,
-)
+from aiida_reoptimize.workflows import fleur
 
 load_profile()
 
@@ -58,5 +56,5 @@ optimizer_parameters = {
     ),
 }
 
-results = submit(CDGFleurSCFOptimizer, **optimizer_parameters)
-print(f"Submitted CDGFleurSCFOptimizer: {results.pk}")
+results = submit(fleur.CDGSCFOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.CDGSCFOptimizer: {results.pk}")

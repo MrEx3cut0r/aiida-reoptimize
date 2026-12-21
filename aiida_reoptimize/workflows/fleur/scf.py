@@ -1,7 +1,6 @@
 """Static optimization workchains for FLEUR SCF lattice problems."""
 
-from ..Evaluation.fleur_evaluators import FleurSCFLatticeProblem
-from ._common import (
+from .._common import (
     AdamOptimizer,
     BFGSOptimizer,
     ConjugateGradientOptimizer,
@@ -10,38 +9,39 @@ from ._common import (
     RMSpropOptimizer,
     StaticOptimizerBinding,
 )
+from .evaluators import SCFLatticeProblem
 
 
-class BaseFleurSCFOptimizer(StaticOptimizerBinding):
+class BaseSCFOptimizer(StaticOptimizerBinding):
     """Bind the generic optimizers to the FLEUR SCF lattice evaluator."""
 
-    evaluator_workchain = FleurSCFLatticeProblem
+    evaluator_workchain = SCFLatticeProblem
     extractor_path = ("output_scf_wc_para", "total_energy")
 
 
-class AdamFleurSCFOptimizer(BaseFleurSCFOptimizer, AdamOptimizer):
+class AdamSCFOptimizer(BaseSCFOptimizer, AdamOptimizer):
     """Adam optimizer registered for FLEUR SCF lattice optimization."""
 
 
-class CDGFleurSCFOptimizer(BaseFleurSCFOptimizer, ConjugateGradientOptimizer):
+class CDGSCFOptimizer(BaseSCFOptimizer, ConjugateGradientOptimizer):
     """Conjugate-gradient optimizer registered for FLEUR SCF lattice optimization."""
 
 
-class RMSpropFleurSCFOptimizer(BaseFleurSCFOptimizer, RMSpropOptimizer):
+class RMSpropSCFOptimizer(BaseSCFOptimizer, RMSpropOptimizer):
     """RMSprop optimizer registered for FLEUR SCF lattice optimization."""
 
 
-class BFGSFleurSCFOptimizer(BaseFleurSCFOptimizer, BFGSOptimizer):
+class BFGSSCFOptimizer(BaseSCFOptimizer, BFGSOptimizer):
     """BFGS optimizer registered for FLEUR SCF lattice optimization."""
 
 
-class PyMOOFleurSCFOptimizer(BaseFleurSCFOptimizer, PyMOO_Optimizer):
+class PyMOOSCFOptimizer(BaseSCFOptimizer, PyMOO_Optimizer):
     """PyMOO-backed optimizer registered for FLEUR SCF lattice optimization."""
 
 
-class G3PCXFleurSCFOptimizer(
+class G3PCXSCFOptimizer(
     FixedPyMOOAlgorithmMixin,
-    BaseFleurSCFOptimizer,
+    BaseSCFOptimizer,
     PyMOO_Optimizer,
 ):
     """Fixed G3PCX PyMOO optimizer for FLEUR SCF lattice optimization."""
@@ -49,9 +49,9 @@ class G3PCXFleurSCFOptimizer(
     fixed_algorithm_name = "G3PCX"
 
 
-class NRBOFleurSCFOptimizer(
+class NRBOSCFOptimizer(
     FixedPyMOOAlgorithmMixin,
-    BaseFleurSCFOptimizer,
+    BaseSCFOptimizer,
     PyMOO_Optimizer,
 ):
     """Fixed NRBO PyMOO optimizer for FLEUR SCF lattice optimization."""

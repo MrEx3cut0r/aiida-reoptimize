@@ -3,9 +3,7 @@ from aiida.engine import submit
 from aiida.orm import Dict, Int, StructureData
 from ase.spacegroup import crystal
 
-from aiida_reoptimize.workflows.Optimization.FleurSCF import (
-    G3PCXFleurSCFOptimizer,
-)
+from aiida_reoptimize.workflows import fleur
 
 load_profile()
 
@@ -49,5 +47,5 @@ optimizer_parameters = {
     ),
 }
 
-result = submit(G3PCXFleurSCFOptimizer, **optimizer_parameters)
-print(f"Submitted G3PCXFleurSCFOptimizer: {result.pk}")
+result = submit(fleur.G3PCXSCFOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.G3PCXSCFOptimizer: {result.pk}")

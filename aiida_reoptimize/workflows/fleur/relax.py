@@ -1,7 +1,6 @@
 """Static optimization workchains for FLEUR relax lattice problems."""
 
-from ..Evaluation.fleur_evaluators import FleurRelaxLatticeProblem
-from ._common import (
+from .._common import (
     AdamOptimizer,
     BFGSOptimizer,
     ConjugateGradientOptimizer,
@@ -10,38 +9,39 @@ from ._common import (
     RMSpropOptimizer,
     StaticOptimizerBinding,
 )
+from .evaluators import RelaxLatticeProblem
 
 
-class BaseFleurRelaxOptimizer(StaticOptimizerBinding):
+class BaseRelaxOptimizer(StaticOptimizerBinding):
     """Bind the generic optimizers to the FLEUR relax lattice evaluator."""
 
-    evaluator_workchain = FleurRelaxLatticeProblem
+    evaluator_workchain = RelaxLatticeProblem
     extractor_path = ("output_relax_wc_para", "energy")
 
 
-class AdamFleurRelaxOptimizer(BaseFleurRelaxOptimizer, AdamOptimizer):
+class AdamRelaxOptimizer(BaseRelaxOptimizer, AdamOptimizer):
     """Adam optimizer registered for FLEUR relax lattice optimization."""
 
 
-class CDGFleurRelaxOptimizer(BaseFleurRelaxOptimizer, ConjugateGradientOptimizer):
+class CDGRelaxOptimizer(BaseRelaxOptimizer, ConjugateGradientOptimizer):
     """Conjugate-gradient optimizer registered for FLEUR relax lattice optimization."""
 
 
-class RMSpropFleurRelaxOptimizer(BaseFleurRelaxOptimizer, RMSpropOptimizer):
+class RMSpropRelaxOptimizer(BaseRelaxOptimizer, RMSpropOptimizer):
     """RMSprop optimizer registered for FLEUR relax lattice optimization."""
 
 
-class BFGSFleurRelaxOptimizer(BaseFleurRelaxOptimizer, BFGSOptimizer):
+class BFGSRelaxOptimizer(BaseRelaxOptimizer, BFGSOptimizer):
     """BFGS optimizer registered for FLEUR relax lattice optimization."""
 
 
-class PyMOOFleurRelaxOptimizer(BaseFleurRelaxOptimizer, PyMOO_Optimizer):
+class PyMOORelaxOptimizer(BaseRelaxOptimizer, PyMOO_Optimizer):
     """PyMOO-backed optimizer registered for FLEUR relax lattice optimization."""
 
 
-class G3PCXFleurRelaxOptimizer(
+class G3PCXRelaxOptimizer(
     FixedPyMOOAlgorithmMixin,
-    BaseFleurRelaxOptimizer,
+    BaseRelaxOptimizer,
     PyMOO_Optimizer,
 ):
     """Fixed G3PCX PyMOO optimizer for FLEUR relax lattice optimization."""
@@ -49,9 +49,9 @@ class G3PCXFleurRelaxOptimizer(
     fixed_algorithm_name = "G3PCX"
 
 
-class NRBOFleurRelaxOptimizer(
+class NRBORelaxOptimizer(
     FixedPyMOOAlgorithmMixin,
-    BaseFleurRelaxOptimizer,
+    BaseRelaxOptimizer,
     PyMOO_Optimizer,
 ):
     """Fixed NRBO PyMOO optimizer for FLEUR relax lattice optimization."""

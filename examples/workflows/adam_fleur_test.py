@@ -3,9 +3,7 @@ from aiida.engine import submit
 from aiida.orm import Dict, Int, List, StructureData
 from ase.spacegroup import crystal
 
-from aiida_reoptimize.workflows.Optimization.FleurSCF import (
-    AdamFleurSCFOptimizer,
-)
+from aiida_reoptimize.workflows import fleur
 
 load_profile()
 
@@ -51,5 +49,5 @@ optimizer_parameters = {
     ),
 }
 
-results = submit(AdamFleurSCFOptimizer, **optimizer_parameters)
-print(f"Submitted AdamFleurSCFOptimizer: {results.pk}")
+results = submit(fleur.AdamSCFOptimizer, **optimizer_parameters)
+print(f"Submitted fleur.AdamSCFOptimizer: {results.pk}")
