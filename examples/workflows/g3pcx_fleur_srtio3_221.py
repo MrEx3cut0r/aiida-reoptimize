@@ -17,7 +17,7 @@ atoms = crystal(
 )
 
 optimizer_parameters = {
-    "engine": Str("fleur-scf"),
+    "engine": Str("fleur"),
     "itmax": Int(100),
     "structure": StructureData(ase=atoms),
     "parameters": Dict(

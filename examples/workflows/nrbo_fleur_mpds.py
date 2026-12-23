@@ -25,7 +25,7 @@ sgs = int(sgs)
 atoms = get_geometry_MPDS(({"formulae": formula, "sgs": sgs}))
 
 optimizer_parameters = {
-    "engine": Str("fleur-scf"),
+    "engine": Str("fleur"),
     "itmax": Int(200),
     "structure": StructureData(ase=atoms),
     "parameters": Dict(

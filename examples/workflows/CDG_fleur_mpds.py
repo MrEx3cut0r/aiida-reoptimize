@@ -26,7 +26,7 @@ atoms = get_geometry_MPDS(({"formulae": formula, "sgs": sgs}))
 lattice = atoms.cell.get_bravais_lattice()
 lattice_parameters = [float(lattice.vars()[name]) for name in lattice.parameters]
 optimizer_parameters = {
-    "engine": Str("fleur-scf"),
+    "engine": Str("fleur"),
     "itmax": Int(100),
     "structure": StructureData(ase=atoms),
     "parameters": Dict(
