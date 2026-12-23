@@ -52,10 +52,11 @@ Static workflow example
 
    from aiida.engine import submit
    from aiida.orm import Dict, Int, Str, StructureData
-   from aiida_reoptimize.workflows import fleur
+   from aiida_reoptimize.workflows import optimizers
 
    result = submit(
-       fleur.AdamOptimizer,
+       optimizers.AdamOptimizer,
+       engine=Str("fleur-scf"),
        parameters=Dict({...}),
        structure=StructureData(...),
        itmax=Int(50),

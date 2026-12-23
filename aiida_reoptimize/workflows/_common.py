@@ -1,31 +1,15 @@
-"""Shared helpers for static optimization workchains."""
-
-from collections.abc import Callable
-from typing import Any
+"""Shared machinery for static optimization workchains."""
 
 from aiida.orm import Str
 
 from ..base.Extractors import BasicExtractor
-from ..optimizers.convex.GD import (
-    AdamOptimizer,
-    ConjugateGradientOptimizer,
-    RMSpropOptimizer,
-)
-from ..optimizers.convex.QN import BFGSOptimizer
-from ..optimizers.PyMOO.PyMOO import PyMOO_Optimizer
+from .registry import ENGINES, bind_engine
 
 
-def output_path_extractor(path: tuple[str, ...]) -> Callable[[Any], Any]:
-    """Build a node-output extractor that walks a nested key path.
+def output_path_extractor(path):
+    """Build a node-output extractor that walks a nested key path."""
 
-    Args:
-        path: Tuple of attribute/key names to traverse (e.g. ``("output_scf_wc_para", "total_energy")``).
-
-    Returns:
-        A callable that, given an AiiDA node's ``outputs``, returns the value at the path.
-    """
-
-    def _extract(outputs: Any) -> Any:
+    def _extract(outputs):
         value = outputs
         for key in path:
             value = value[key]
@@ -34,21 +18,30 @@ def output_path_extractor(path: tuple[str, ...]) -> Callable[[Any], Any]:
     return _extract
 
 
-class StaticOptimizerBinding:
-    """Mixin that binds evaluator workchain and extractor for static optimizers.
+def _validate_engine(value, _):
+    if value.value not in ENGINES:
+        return f"Unknown engine '{value.value}'. Registered engines: {', '.join(sorted(ENGINES))}."
 
-    Sets ``evaluator_workchain`` and creates a ``BasicExtractor`` from the
-    ``extractor_path`` tuple when a subclass is created.
-    """
 
-    evaluator_workchain = None
-    extractor_path: tuple[str, ...] = ()
-    extractor = None
+class EngineFacade:
+    """Bind a generic optimizer to an engine through the ``engine`` input."""
 
-    def __init_subclass__(cls, **kwargs):
-        super().__init_subclass__(**kwargs)
-        if cls.extractor_path:
-            cls.extractor = BasicExtractor(node_extractor=output_path_extractor(cls.extractor_path))
+    @classmethod
+    def define(cls, spec):
+        super().define(spec)
+        spec.input(
+            "engine",
+            valid_type=Str,
+            required=True,
+            validator=_validate_engine,
+            help=f"Engine key, one of: {', '.join(sorted(ENGINES))}.",
+        )
+
+    def initialize(self):
+        evaluator, path = bind_engine(self.inputs.engine.value)
+        self.evaluator_workchain = evaluator
+        self.extractor = BasicExtractor(node_extractor=output_path_extractor(path))
+        return super().initialize()
 
 
 class FixedPyMOOAlgorithmMixin:
@@ -73,12 +66,4 @@ class FixedPyMOOAlgorithmMixin:
         self.ctx.algorithm_name = self.fixed_algorithm_name
 
 
-__all__ = [
-    "AdamOptimizer",
-    "BFGSOptimizer",
-    "ConjugateGradientOptimizer",
-    "FixedPyMOOAlgorithmMixin",
-    "PyMOO_Optimizer",
-    "RMSpropOptimizer",
-    "StaticOptimizerBinding",
-]
+__all__ = ["EngineFacade", "FixedPyMOOAlgorithmMixin"]

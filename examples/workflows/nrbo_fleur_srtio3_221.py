@@ -1,9 +1,9 @@
 from aiida import load_profile
 from aiida.engine import submit
-from aiida.orm import Dict, Int, StructureData
+from aiida.orm import Dict, Int, Str, StructureData
 from ase.spacegroup import crystal
 
-from aiida_reoptimize.workflows import fleur
+from aiida_reoptimize.workflows.optimizers import NRBOOptimizer
 
 load_profile()
 
@@ -17,6 +17,7 @@ atoms = crystal(
 )
 
 optimizer_parameters = {
+    "engine": Str("fleur-scf"),
     "itmax": Int(100),
     "structure": StructureData(ase=atoms),
     "parameters": Dict(
@@ -41,5 +42,5 @@ optimizer_parameters = {
     ),
 }
 
-result = submit(fleur.NRBOOptimizer, **optimizer_parameters)
-print(f"Submitted fleur.NRBOOptimizer: {result.pk}")
+result = submit(NRBOOptimizer, **optimizer_parameters)
+print(f"Submitted NRBOOptimizer: {result.pk}")
